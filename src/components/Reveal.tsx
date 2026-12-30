@@ -16,6 +16,12 @@ export default function Reveal({ children, className = "", delay = 0 }: RevealPr
     const node = ref.current;
     if (!node) return;
 
+    // Never leave content hidden if IntersectionObserver is unavailable.
+    if (typeof IntersectionObserver === "undefined") {
+      const fallback = window.setTimeout(() => setVisible(true), 0);
+      return () => window.clearTimeout(fallback);
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {

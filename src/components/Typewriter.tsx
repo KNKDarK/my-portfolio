@@ -18,8 +18,18 @@ export default function Typewriter({ className = "" }: { className?: string }) {
   const [index, setIndex] = useState(0);
   const [text, setText] = useState("");
   const [deleting, setDeleting] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion) return;
     const word = words[index];
 
     if (!deleting && text.length < word.length) {
@@ -52,16 +62,21 @@ export default function Typewriter({ className = "" }: { className?: string }) {
     }
 
     return;
-  }, [text, deleting, index]);
+  }, [text, deleting, index, reducedMotion]);
 
   return (
     <span className={`inline-flex items-baseline whitespace-nowrap ${className}`}>
-      <span className="text-emerald-400">{text}</span>
-      <span
-        aria-hidden="true"
-        className="ml-0.5 inline-block w-[2px] animate-pulse bg-emerald-400"
-        style={{ height: "1em" }}
-      />
+      <span className="sr-only">{words.join(", ")}</span>
+      <span aria-hidden="true" className="text-emerald-400">
+        {reducedMotion ? words[0] : text}
+      </span>
+      {!reducedMotion && (
+        <span
+          aria-hidden="true"
+          className="ml-0.5 inline-block w-[2px] animate-pulse bg-emerald-400"
+          style={{ height: "1em" }}
+        />
+      )}
     </span>
   );
 }

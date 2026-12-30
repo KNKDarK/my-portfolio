@@ -7,7 +7,7 @@ type Project = {
   title: string;
   description: string;
   tech: string[];
-  github: string;
+  github?: string;
   demo?: string;
 };
 
@@ -31,8 +31,7 @@ const projects: Project[] = [
     description:
       "A production-ready Next.js scaffold with App Router, TypeScript, Tailwind, shadcn/ui components, Prisma, and NextAuth — designed for fast, type-safe web development.",
     tech: ["Next.js", "TypeScript", "Tailwind", "Prisma"],
-    github: "https://github.com/KNKDarK/my_project-for-web",
-    demo: "https://my-project-for-web.vercel.app",
+    // Add a github/demo URL once the repository is public again.
   },
 ];
 
@@ -41,6 +40,13 @@ export default function Home() {
     <>
     <Navbar />
     <BackToTop />
+    <a
+      href="#main-content"
+      className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-emerald-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950"
+    >
+      Skip to content
+    </a>
+    <main id="main-content">
     <section
       id="top"
       className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 py-24"
@@ -185,16 +191,16 @@ export default function Home() {
 
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="rounded-lg border border-slate-800 bg-slate-900/50 p-4">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Location</p>
-              <p className="mt-1 text-sm text-slate-200">📍 Hyderabad</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Location</p>
+              <p className="mt-1 text-sm text-slate-200"><span aria-hidden="true">📍 </span>Hyderabad</p>
             </div>
             <div className="rounded-lg border border-slate-800 bg-slate-900/50 p-4">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">College</p>
-              <p className="mt-1 text-sm text-slate-200">🎓 GITAM</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">College</p>
+              <p className="mt-1 text-sm text-slate-200"><span aria-hidden="true">🎓 </span>GITAM</p>
             </div>
             <div className="rounded-lg border border-slate-800 bg-slate-900/50 p-4">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Focus</p>
-              <p className="mt-1 text-sm text-slate-200">🎯 DSA &amp; Web Dev</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Focus</p>
+              <p className="mt-1 text-sm text-slate-200"><span aria-hidden="true">🎯 </span>DSA &amp; Web Dev</p>
             </div>
           </div>
 
@@ -214,7 +220,7 @@ export default function Home() {
       </div>
 
       <div id="skills" className="mt-16">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-400">
             Technical Skills
           </h3>
           <div className="mt-4 flex flex-wrap gap-3">
@@ -281,54 +287,58 @@ export default function Home() {
               ))}
             </div>
 
-            <div className="mt-5 flex items-center gap-4 text-sm font-medium">
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group/view inline-flex items-center gap-1 text-slate-300 transition-colors hover:text-emerald-400"
-              >
-                View Code
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="-translate-x-1 opacity-0 transition-all duration-300 group-hover/view:translate-x-0 group-hover/view:opacity-100"
-                >
-                  <path d="M5 12h14" />
-                  <path d="M13 6l6 6-6 6" />
-                </svg>
-              </a>
-              {project.demo && (
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group/view inline-flex items-center gap-1 text-slate-300 transition-colors hover:text-emerald-400"
-                >
-                  Live Demo
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="-translate-x-1 opacity-0 transition-all duration-300 group-hover/view:translate-x-0 group-hover/view:opacity-100"
+            {(project.github || project.demo) && (
+              <div className="mt-5 flex items-center gap-4 text-sm font-medium">
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group/view inline-flex items-center gap-1 text-slate-300 transition-colors hover:text-emerald-400"
                   >
-                    <path d="M5 12h14" />
-                    <path d="M13 6l6 6-6 6" />
-                  </svg>
-                </a>
-              )}
-            </div>
+                    View Code
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="-translate-x-1 opacity-0 transition-all duration-300 group-hover/view:translate-x-0 group-hover/view:opacity-100"
+                    >
+                      <path d="M5 12h14" />
+                      <path d="M13 6l6 6-6 6" />
+                    </svg>
+                  </a>
+                )}
+                {project.demo && (
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group/view inline-flex items-center gap-1 text-slate-300 transition-colors hover:text-emerald-400"
+                  >
+                    Live Demo
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="-translate-x-1 opacity-0 transition-all duration-300 group-hover/view:translate-x-0 group-hover/view:opacity-100"
+                    >
+                      <path d="M5 12h14" />
+                      <path d="M13 6l6 6-6 6" />
+                    </svg>
+                  </a>
+                )}
+              </div>
+            )}
             </div>
           </article>
           </Reveal>
@@ -387,6 +397,8 @@ export default function Home() {
       </Reveal>
     </section>
 
+    </main>
+
     <footer className="border-t border-slate-800 py-8">
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-2 px-6 text-center">
         <p className="text-sm text-slate-400">
@@ -394,7 +406,7 @@ export default function Home() {
           <span className="text-emerald-400">Tailwind</span> by{" "}
           <span className="font-semibold text-slate-200">SK.SHAFI MASTHAN KOUSHIK</span>
         </p>
-        <div className="flex items-center gap-2 text-sm text-slate-500">
+        <div className="flex items-center gap-2 text-sm text-slate-400">
           <span className="flex h-7 w-7 items-center justify-center rounded-md bg-emerald-500/10 text-xs font-bold text-emerald-400">
             SSMK
           </span>

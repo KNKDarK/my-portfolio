@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const links = [
   { label: "About", href: "#about" },
@@ -12,6 +12,7 @@ const links = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -19,6 +20,27 @@ export default function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 768) setOpen(false);
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [open]);
 
   return (
     <header
@@ -28,7 +50,7 @@ export default function Navbar() {
           : "border-b border-transparent bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
+      <nav aria-label="Primary" className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
         <a href="#top" className="font-display text-xl font-semibold text-slate-100">
           <span className="text-emerald-400">SK.</span>KOUSHIK
         </a>
@@ -44,7 +66,8 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href="#contact"
+            href="/knk_resume.pdf"
+            download
             className="inline-flex h-9 items-center justify-center rounded-lg bg-emerald-500 px-4 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-400"
           >
             Resume
@@ -52,9 +75,11 @@ export default function Navbar() {
         </div>
 
         <button
+          ref={toggleRef}
           type="button"
           aria-label="Toggle menu"
           aria-expanded={open}
+          aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
           className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-200 transition-colors hover:bg-slate-800 md:hidden"
         >
@@ -76,7 +101,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="border-t border-slate-800 bg-slate-950/95 px-6 py-4 backdrop-blur-md md:hidden">
+        <div id="mobile-menu" className="border-t border-slate-800 bg-slate-950/95 px-6 py-4 backdrop-blur-md md:hidden">
           <div className="flex flex-col gap-2">
             {links.map((link) => (
               <a
@@ -89,7 +114,8 @@ export default function Navbar() {
               </a>
             ))}
             <a
-              href="#contact"
+              href="/knk_resume.pdf"
+              download
               onClick={() => setOpen(false)}
               className="mt-2 inline-flex h-11 items-center justify-center rounded-lg bg-emerald-500 px-4 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-400"
             >
